@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Git-level, so it holds for every agent and for you. Enable per repo: git config core.hooksPath .githooks
+grep -Eiq 'co-authored-by|generated with \[?claude' "$1" && { echo "BLOCKED: no Co-Authored-By or Generated-with lines. Vlad is the sole author." >&2; exit 1; }
+exit 0
